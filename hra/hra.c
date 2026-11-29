@@ -1,4 +1,5 @@
 /* Jednoducha hra v style Pac-Mana */
+#include <locale.h>
 #include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,6 +13,10 @@
 #define XP_NA_LEVEL 30
 #define LIECENIE 10
 #define SUBOR "save.dat"
+
+/* obrazky (emoji); poradie duchov: Blinky, Pinky, Inky, Clyde, Sue */
+#define IKONA_HRAC "😀"
+const char *IKONY[POCET] = {"👻", "👽", "🤖", "👾", "👹"};
 
 typedef struct {
     char meno[10];
@@ -128,19 +133,17 @@ void kresli(const Hra *h)
     for (int i = 0; i < POCET; i++) {
         const Nepriatel *n = &h->nepriatelia[i];
         if (n->hp > 0) {
-            attron(COLOR_PAIR(2));
-            mvaddch(n->y, n->x * 2, n->meno[0]);
-            attroff(COLOR_PAIR(2));
+            mvaddstr(n->y, n->x * 2, IKONY[i]);
         }
     }
-    attron(COLOR_PAIR(3));
-    mvaddch(h->y, h->x * 2, '@');
-    attroff(COLOR_PAIR(3));
+    mvaddstr(h->y, h->x * 2, IKONA_HRAC);
 
     mvprintw(10, 0, "Level %d  XP %d  HP %d/%d  Utok %d  Obrana %d",
              h->level, h->xp, h->hp, h->maxHp, h->utok, h->obrana);
     mvprintw(11, 0, "%s", h->sprava);
     mvprintw(13, 0, "WASD pohyb | U uloz | L nacitaj | Q koniec");
+    for (int i = 0; i < POCET; i++) /* legenda */
+        mvprintw(14, i * 11, "%s %s", IKONY[i], h->nepriatelia[i].meno);
     refresh();
 }
 
@@ -256,6 +259,7 @@ int main(void)
     novaHra(&h);
 
     /* PRVOK QUALITY OF LIFE: ovladanie bez Enteru */
+    setlocale(LC_ALL, ""); /* aby fungovali emoji */
     initscr();
     cbreak();
     noecho();
@@ -263,8 +267,6 @@ int main(void)
     curs_set(0);
     start_color();
     init_pair(1, COLOR_BLUE, COLOR_BLUE);    /* stena */
-    init_pair(2, COLOR_RED, COLOR_BLACK);    /* duch */
-    init_pair(3, COLOR_YELLOW, COLOR_BLACK); /* hrac */
 
     while (k != 'q' && h.hp > 0 && zivychDuchov(&h) > 0) {
         int dx = 0, dy = 0;
