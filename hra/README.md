@@ -36,18 +36,3 @@ Bez `make`: `clang hra.c -o hra -lncurses && ./hra`
 | Save/Load | `ulozHru`, `nacitajHru` |
 | Quality of Life | `kresli`, nastavenie ncurses v `main` |
 | Boj | `boj`, `zranenie`, `skontrolujBoj` |
-
-## Otázky na obhajobe
-
-| Zmena | Kde |
-|---|---|
-| Silnejší duch, iná pozícia | `zoznam` v `novaHra` |
-| Viac levelov / pomalší postup | `MAX_LEVEL`, `XP_NA_LEVEL` |
-| Silnejšie liečenie | `LIECENIE` |
-| Iná mapa | `MAPA`, pri zmene rozmeru aj `SIRKA`, `VYSKA`; okraj musí byť zo stien |
-| Nová akcia v boji | nová vetva `else if` v `boj` a text menu |
-| Rýchlejší duchovia | `rand() % 2 == 0` v `pohniDuchov` |
-
-- **Ako funguje ukladanie?** Celá štruktúra `Hra` sa zapíše cez `fwrite` do binárneho súboru `save.dat` a prečíta cez `fread`. Po zmene štruktúry staré uloženie zmaž.
-- **Prečo `nova` v `nacitajHru`?** Aby sa rozohraná hra nepokazila, keď čítanie zlyhá.
-- **Čo robia `cbreak` a `noecho`?** Kláves príde hneď bez Enteru a nevypíše sa.
