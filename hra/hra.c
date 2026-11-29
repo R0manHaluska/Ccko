@@ -1,4 +1,3 @@
-/* Jednoducha hra v style Pac-Mana */
 #include <locale.h>
 #include <ncurses.h>
 #include <stdio.h>
@@ -14,7 +13,7 @@
 #define LIECENIE 10
 #define SUBOR "save.dat"
 
-/* obrazky (emoji); poradie duchov: Blinky, Pinky, Inky, Clyde, Sue */
+//emoji na duchov a hraca
 #define IKONA_HRAC "😀"
 const char *IKONY[POCET] = {"👻", "👽", "🤖", "👾", "👹"};
 
@@ -32,8 +31,7 @@ typedef struct {
     char sprava[80];
 } Hra;
 
-/* ========== PRVOK: MAPA ========== */
-
+//MAPA
 const char *MAPA[VYSKA] = {
     "###############",
     "#.....#.......#",
@@ -48,7 +46,7 @@ const char *MAPA[VYSKA] = {
 
 void novaHra(Hra *h)
 {
-    /*            meno      x   y  HP utok obrana XP */
+//ZOZNAM NEPRIATELOV
     Nepriatel zoznam[POCET] = {
         {"Blinky", 13, 1, 20,  7, 1, 20},
         {"Pinky",  13, 7, 25,  8, 2, 25},
@@ -73,7 +71,7 @@ void novaHra(Hra *h)
     strcpy(h->sprava, "Poraz vsetkych 5 duchov!");
 }
 
-/* ========== PRVOK: LEVELY ========== */
+//LEVELY
 
 void pridajXP(Hra *h, int body)
 {
@@ -88,7 +86,6 @@ void pridajXP(Hra *h, int body)
     }
 }
 
-/* ========== PRVOK: SAVE / LOAD ========== */
 
 int ulozHru(const Hra *h)
 {
@@ -110,11 +107,10 @@ int nacitajHru(Hra *h)
     int ok = fread(&nova, sizeof nova, 1, f) == 1;
     fclose(f);
     if (ok)
-        *h = nova; /* prepiseme iba po uspesnom nacitani */
+        *h = nova; 
     return ok;
 }
-
-/* ========== PRVOK: QUALITY OF LIFE (farebne rozhranie) ========== */
+//FAREBNE ROZHRANIE
 
 void kresli(const Hra *h)
 {
@@ -146,7 +142,7 @@ void kresli(const Hra *h)
     refresh();
 }
 
-/* ========== PRVOK: BOJ ========== */
+//SUBOJ
 
 int zranenie(int utok, int obrana)
 {
@@ -154,7 +150,7 @@ int zranenie(int utok, int obrana)
     return z < 1 ? 1 : z;
 }
 
-/* Tahovy suboj; skonci, ked niekto nema HP */
+//KONIEC SUBOJA
 void boj(Hra *h, Nepriatel *n)
 {
     char sprava[80] = "Duch ta chytil!";
@@ -206,7 +202,7 @@ void skontrolujBoj(Hra *h)
     }
 }
 
-/* ========== POHYB ========== */
+//POHYBOVANIE SA
 
 void pohniHraca(Hra *h, int dx, int dy)
 {
@@ -257,8 +253,8 @@ int main(void)
     srand(time(NULL));
     novaHra(&h);
 
-    /* PRVOK QUALITY OF LIFE: ovladanie bez Enteru */
-    setlocale(LC_ALL, ""); /* aby fungovali emoji */
+    
+    setlocale(LC_ALL, ""); 
     initscr();
     cbreak();
     noecho();
