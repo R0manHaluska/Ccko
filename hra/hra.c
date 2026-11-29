@@ -84,7 +84,6 @@ void pridajXP(Hra *h, int body)
         h->maxHp += 10;
         h->utok += 3;
         h->obrana += 1;
-        h->hp = h->maxHp; /* novy level vylieci */
         sprintf(h->sprava, "Novy level %d!", h->level);
     }
 }
@@ -268,8 +267,20 @@ int main(void)
     start_color();
     init_pair(1, COLOR_BLUE, COLOR_BLUE);    /* stena */
 
-    while (k != 'q' && h.hp > 0 && zivychDuchov(&h) > 0) {
+    while (k != 'q') {
         int dx = 0, dy = 0;
+
+        /* koniec hry: R spusti novu hru, Q ukonci program */
+        if (h.hp <= 0 || zivychDuchov(&h) == 0) {
+            erase();
+            mvprintw(1, 2, h.hp > 0 ? "VYHRAL SI!" : "PREHRAL SI!");
+            mvprintw(3, 2, "R nova hra | Q koniec");
+            refresh();
+            k = getch();
+            if (k == 'r')
+                novaHra(&h);
+            continue;
+        }
 
         kresli(&h);
         k = getch();
@@ -291,14 +302,6 @@ int main(void)
         }
     }
 
-    if (k != 'q') {
-        erase();
-        mvprintw(1, 2, h.hp > 0 ? "VYHRAL SI!" : "PREHRAL SI!");
-        mvprintw(3, 2, "Stlac q pre koniec.");
-        refresh();
-        while (getch() != 'q')
-            ;
-    }
     endwin();
     return 0;
 }
