@@ -5,6 +5,7 @@ Jednoduchá terminálová hra v C (ncurses). Si `smajlik`, poraz 5 duchov. Ak ti
 ## Spustenie
 
 ```bash
+cd ~/Ccko/hra
 make run
 ```
 ## Ovládanie
