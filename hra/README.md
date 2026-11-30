@@ -1,16 +1,12 @@
 # Duchovia v bludisku
 
-Jednoduchá terminálová hra v C (ncurses). Si `@`, poraz 5 duchov. Ak ti HP klesne na 0, prehral si.
+Jednoduchá terminálová hra v C (ncurses). Si `smajlik`, poraz 5 duchov. Ak ti HP klesne na 0, prehral si.
 
 ## Spustenie
 
 ```bash
 make run
 ```
-
-Bez `make`: `clang hra.c -o hra -lncurses && ./hra`
-(Na Linuxe treba `libncurses-dev`.)
-
 ## Ovládanie
 
 | Kláves | Akcia |
@@ -25,8 +21,6 @@ Bez `make`: `clang hra.c -o hra -lncurses && ./hra`
 - Bodka dáva +1 XP a +1 HP.
 - 30 XP = nový level (max. 5): +10 HP, +3 útok, +1 obrana, plné vyliečenie.
 - Zranenie = útok − obrana + náhoda 0–3, minimálne 1.
-- **Tip:** začni slabšími: Blinky (B), Pinky (P), Inky (I), Clyde (C), Sue (S) nakoniec.
-
 ## Prvky (všetko v `hra.c`)
 
 | Prvok | Funkcie |
